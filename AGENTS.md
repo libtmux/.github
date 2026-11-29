@@ -40,6 +40,14 @@ $ uv run --group dev ruff format --check
 $ uv run --group dev ruff check
 ```
 
+Check the apt and tmux build helpers on their Python 3.10 floor:
+
+```console
+$ uv run --group dev ty check --error-on-warning --python-version 3.10 actions/apt-get actions/build-tmux
+```
+
+Check all actions and tests on Python 3.11, the minimum supported by the example-width helper:
+
 ```console
 $ uv run --group dev ty check --error-on-warning
 ```
