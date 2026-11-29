@@ -48,7 +48,7 @@ jobs:
 
       - run: ruff format --check
       - run: ruff check
-      - run: ty check
+      - run: ty check --error-on-warning
       - name: Run the tests and doctests
         run: pytest
 

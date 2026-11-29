@@ -41,7 +41,7 @@ $ uv run --group dev ruff check
 ```
 
 ```console
-$ uv run --group dev ty check
+$ uv run --group dev ty check --error-on-warning
 ```
 
 ```console
