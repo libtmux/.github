@@ -5,7 +5,10 @@ description = "Tooling for the composite actions in this repository"
 requires-python = ">=3.10"
 
 [dependency-groups]
-dev = ["pytest==9.2.0", "ruff==0.17.4", "ty==0.0.101"]
+dev = ["pytest==9.2.0", "ruff==0.17.4", "ty==0.0.113"]
+
+[tool.uv.exclude-newer-package]
+ty = false
 
 [tool.pytest.ini_options]
 testpaths = ["actions"]
@@ -52,7 +55,8 @@ ignore = [
 ]
 
 [tool.ty.environment]
-python-version = "3.10"
+# The example-width checker imports tomllib and exits on older interpreters.
+python-version = "3.11"
 extra-paths = [
     "actions/apt-get",
     "actions/build-tmux",
