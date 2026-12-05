@@ -31,3 +31,19 @@ Read the target repository's root `REVIEW.md` and `AGENTS.md` alongside:
    type-check, example-width, workaround, and test gates (against supported
    `tmux` versions where applicable), and state which AI or code-generation
    tools you used and what you verified yourself.
+
+## Posture
+
+Each repository's `REVIEW.md` opens with a posture. It tells a reviewer how to
+treat a compatibility shim, meaning code kept only so an older caller keeps
+working:
+
+- `experimental`: the public interface can still change between releases.
+  Repair a wrong boundary at its owner and update callers in the same change. A
+  shim is residue unless a named consumer needs it and its removal condition is
+  recorded.
+- `stable`: users depend on the released interface. A breaking change ships
+  with a shim or a deprecation path, a changelog entry and migration notes. A
+  shim stays until its removal condition is met.
+- `private`: the repository has no outside consumers. Change every caller in
+  the same pull request and keep no shim.
