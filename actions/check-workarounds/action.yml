@@ -1,0 +1,26 @@
+name: Check workarounds
+description: Fail when a declared upstream workaround in .github/workarounds.toml has met its lockfile removal condition or breaks schema and source-citation rules.
+
+inputs:
+  root:
+    description: The repository to check, as a path relative to the job's working directory, or absolute. The default is the checkout of the job.
+    default: "."
+  manifest:
+    description: Optional path to the workarounds TOML manifest. Defaults to .github/workarounds.toml inside root.
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: Check workarounds
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        ROOT: ${{ inputs.root }}
+        MANIFEST: ${{ inputs.manifest }}
+      run: |
+        if [ -n "$MANIFEST" ]; then
+          PYTHONDONTWRITEBYTECODE=1 python3 -B "$ACTION_PATH/check_workarounds.py" --root "$ROOT" --manifest "$MANIFEST"
+        else
+          PYTHONDONTWRITEBYTECODE=1 python3 -B "$ACTION_PATH/check_workarounds.py" --root "$ROOT"
+        fi

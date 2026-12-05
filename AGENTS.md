@@ -17,9 +17,11 @@ Organization defaults that GitHub reads, and the policies they link to:
 | [profile/README.md](profile/README.md) | The public profile rendered on [github.com/libtmux](https://github.com/libtmux) |
 | [assets/](assets/) | Canonical `logo.svg` and `logo.png` used by `profile/README.md` |
 | [SECURITY.md](SECURITY.md) | The security policy and private vulnerability reporting route of every repository without its own |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | The contributor workflow and verification expectations of every repository without its own |
 | [PULL_REQUEST_TEMPLATE.md](PULL_REQUEST_TEMPLATE.md) | The pull request template of every repository without its own |
 | [AI_POLICY.md](AI_POLICY.md) | How the libtmux and tmux-python projects treat AI tools, which the template links |
 | [WRITING.md](WRITING.md) | Shared writing, CommonMark, README shape, comment, and commit conventions |
+| [REVIEW.md](REVIEW.md) | Review rules for changes to this `.github` repository and its shared actions |
 | [README.md](README.md) | What the repository is for |
 | [actions/](actions/) | Composite actions the ports share, each with its README, tests and typed Python helper |
 | [.github/workflows/actions.yml](.github/workflows/actions.yml) | Runs the checks and an integration build for those actions |
@@ -46,7 +48,7 @@ Check the apt and tmux build helpers on their Python 3.10 floor:
 $ uv run --group dev ty check --error-on-warning --python-version 3.10 actions/apt-get actions/build-tmux
 ```
 
-Check all actions and tests on Python 3.11, the minimum supported by the example-width helper:
+Check all actions and tests on Python 3.11, the minimum supported by the example-width and workarounds helpers:
 
 ```console
 $ uv run --group dev ty check --error-on-warning
@@ -58,6 +60,10 @@ $ uv run --group dev pytest
 
 ## Which policy applies
 
+- Code and design review for changes in this repository:
+  [REVIEW.md](REVIEW.md)
+- Contributor expectations across repositories without a local guide:
+  [CONTRIBUTING.md](CONTRIBUTING.md)
 - Documentation, user-facing text, comments, and commit messages:
   [WRITING.md](WRITING.md)
 - Use of AI tools, issues, and pull requests from contributors:

@@ -17,6 +17,7 @@ pythonpath = [
     "actions/apt-get",
     "actions/build-tmux",
     "actions/check-example-width",
+    "actions/check-workarounds",
 ]
 markers = [
     "native: runs a real tmux binary; set TMUX_BINARY to test one other than PATH's",
@@ -61,4 +62,5 @@ extra-paths = [
     "actions/apt-get",
     "actions/build-tmux",
     "actions/check-example-width",
+    "actions/check-workarounds",
 ]
