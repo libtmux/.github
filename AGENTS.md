@@ -48,7 +48,7 @@ Check the apt and tmux build helpers on their Python 3.10 floor:
 $ uv run --group dev ty check --error-on-warning --python-version 3.10 actions/apt-get actions/build-tmux
 ```
 
-Check all actions and tests on Python 3.11, the minimum supported by the example-width helper:
+Check all actions and tests on Python 3.11, the minimum supported by the example-width and workarounds helpers:
 
 ```console
 $ uv run --group dev ty check --error-on-warning

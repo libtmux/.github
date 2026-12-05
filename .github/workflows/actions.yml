@@ -1,9 +1,9 @@
 name: actions
 
 # The composite actions in actions/ carry typed Python helpers. This workflow
-# holds them to ruff, ty, pytest and their doctests, then runs the build-tmux
-# and check-example-width actions on a hosted runner, which no unit test can
-# stand in for.
+# holds them to ruff, ty, pytest and their doctests, then runs the build-tmux,
+# check-example-width, and check-workarounds actions on a hosted runner, which
+# no unit test can stand in for.
 on:
   push:
     branches: [main]
@@ -151,4 +151,55 @@ jobs:
         if: steps.wide.outcome != 'failure'
         run: |
           echo "::error::The action ${{ steps.wide.outcome }} on a 90-column example."
+          exit 1
+
+  workarounds:
+    name: Run the check-workarounds action
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Create a repository with an active workaround
+        run: |
+          fixture="$RUNNER_TEMP/workarounds-fixture"
+          mkdir -p "$fixture/.github" "$fixture/src"
+          printf '%s\n' '# workaround demo-upstream-bug' 'x = 1' > "$fixture/src/mod.py"
+          printf '%s\n' \
+            '[[package]]' \
+            'name = "libvcs"' \
+            'version = "0.48.0"' > "$fixture/uv.lock"
+          printf '%s\n' \
+            '[[workaround]]' \
+            'id = "demo-upstream-bug"' \
+            'path = "src/mod.py"' \
+            'owner = "libvcs"' \
+            'issue = "https://github.com/vcs-python/libvcs/issues/546"' \
+            'remove_when = "pypi:libvcs>=0.49.0"' > "$fixture/.github/workarounds.toml"
+
+      - name: The action passes while the lockfile is below remove_when
+        uses: ./actions/check-workarounds
+        with:
+          root: ${{ runner.temp }}/workarounds-fixture
+
+      - name: Bump the lockfile to meet remove_when
+        run: |
+          printf '%s\n' \
+            '[[package]]' \
+            'name = "libvcs"' \
+            'version = "0.49.0"' > "$RUNNER_TEMP/workarounds-fixture/uv.lock"
+
+      - name: The action fails once the lockfile predicate is met
+        id: expired
+        uses: ./actions/check-workarounds
+        continue-on-error: true
+        with:
+          root: ${{ runner.temp }}/workarounds-fixture
+
+      - name: Require the expired workaround to have failed the action
+        if: steps.expired.outcome != 'failure'
+        run: |
+          echo "::error::The action ${{ steps.expired.outcome }} on a satisfied remove_when predicate."
           exit 1
