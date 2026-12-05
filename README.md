@@ -7,9 +7,11 @@ GitHub reads the community health files here for every repository in the
 | --- | --- |
 | [profile/README.md](profile/README.md) | Public profile rendered on [github.com/libtmux](https://github.com/libtmux) |
 | [SECURITY.md](SECURITY.md) | Private vulnerability reporting, supported versions, and security scope |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Default contributor workflow, layer ownership, and verification rules |
 | [AI_POLICY.md](AI_POLICY.md) | Using AI tools with these packages and contributing issues or pull requests |
-| [PULL_REQUEST_TEMPLATE.md](PULL_REQUEST_TEMPLATE.md) | Default pull request template linking the AI policy |
+| [PULL_REQUEST_TEMPLATE.md](PULL_REQUEST_TEMPLATE.md) | Default pull request template linking the AI and writing policies |
 | [WRITING.md](WRITING.md) | Shared writing, CommonMark, README shape, comment, and commit conventions |
+| [REVIEW.md](REVIEW.md) | Review rules for this repository and its composite actions |
 
 The repository also hosts composite actions the ports share, so each fix lands
 once. A workflow uses one as `libtmux/.github/actions/<name>@<full-commit-sha>`.
