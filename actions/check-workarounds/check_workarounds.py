@@ -413,7 +413,10 @@ def main(argv: list[str] | None = None) -> int:
             else manifest.as_posix()
         )
         for item in problems:
-            print(f"::error file={rel_manifest}::{item['id']}: {item['reason']}")
+            print(
+                f"::error file={rel_manifest}::{item['id']}: {item['reason']}",
+                file=sys.stderr,
+            )
     print(
         json.dumps({"ok": not problems, "checked": len(entries), "problems": problems})
     )

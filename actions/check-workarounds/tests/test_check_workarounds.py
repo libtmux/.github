@@ -206,5 +206,6 @@ def test_github_actions_annotation_and_escape_path(
     )
     monkeypatch.setenv("GITHUB_ACTIONS", "true")
     assert cw.main(["--root", str(repo)]) == 1
-    out = capsys.readouterr().out
-    assert "::error file=.github/workarounds.toml::escape-id:" in out
+    captured = capsys.readouterr()
+    assert "::error file=.github/workarounds.toml::escape-id:" in captured.err
+    assert json.loads(captured.out)["ok"] is False
