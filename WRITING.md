@@ -42,9 +42,10 @@ headings, lists, and code blocks.
   whose wording stands on its own.
 - **Wrap repository `.md` prose near 80 columns.** Tables, badge rows, and
   lines dominated by a single long URL are exempt.
-- **Never hard-wrap GitHub issue, pull request, or comment bodies.** GitHub
-  renders single newlines in those bodies as line breaks rather than spaces, so
-  write each prose paragraph on one line there.
+- **Never hard-wrap GitHub release notes, issue, pull request, or comment
+  bodies.** GitHub renders single newlines in those bodies as line breaks rather
+  than spaces, so write each prose paragraph and list item on one line there
+  (unwrap entries copied from `CHANGELOG.md`).
 - **Strip private and local details.** Exclude personal information, hostnames,
   and local absolute paths from published text.
 
