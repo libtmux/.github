@@ -104,6 +104,29 @@ the root `README.md`:
 > changelog marks each break. Pin an exact version to avoid one.
 ```
 
+## Changelog and release notes
+
+`CHANGELOG.md` is a consumer ledger, not `git log`. When cutting a final
+release, write the entry for a reader upgrading from the previous final release,
+excluding intervening prereleases (`alpha`, `beta`, `rc`):
+
+- **Consolidate the net delta.** Move every net user-facing change since the
+  previous final release under the final release heading across the root and
+  per-package changelogs.
+- **Remove superseded prerelease headings.** Once the final release ships, fold
+  its prereleases into that heading rather than leaving consumers to read across
+  separate `alpha`, `beta`, or `rc` sections.
+- **Drop prerelease-only churn.** Omit bugs introduced and fixed between
+  prereleases, temporary prerelease install notes, and wording that only applies
+  to an unreleased candidate.
+- **Never write a promotion stub.** Do not replace a final release section with
+  a line such as "Promotes `0.1.3-alpha.1` through `0.1.3-alpha.4` with no
+  additional changes."
+- **Match release notes to the same baseline.** GitHub release notes describe
+  the delta from the previous final release, not from the latest prerelease.
+  Keep each prose paragraph and list item unwrapped per
+  [CommonMark](#commonmark).
+
 ## Source comments
 
 A source comment ships only if it passes all three gates; delete or rewrite any
