@@ -1,5 +1,19 @@
 # build-tmux
 
+> Deprecated: use [libtmux/setup-tmux](https://github.com/libtmux/setup-tmux)
+> (`v0.1.0` / `v0`) instead. `libtmux/setup-tmux` adds prebuilt `tmux`
+> binaries, macOS support, static `libevent` bundling, and zero-`apt-get` warm
+> cache hits. `actions/build-tmux` remains in place until downstream `libtmux`
+> ports finish migrating, then will be removed.
+>
+> Migrating from `actions/build-tmux`:
+>
+> - Rename input `ref:` to `version:` (git refs accept `branch:`, `tag:`,
+>   `rev:`, `ref:`, or a 40-hex commit SHA).
+> - `add-to-path` defaults to `"true"` in `libtmux/setup-tmux` rather than
+>   `"false"` in `build-tmux`; pass `add-to-path: "false"` when installing
+>   multiple versions in one job without modifying `PATH`.
+
 Build a private tmux from a release, tag, branch or commit of
 [tmux/tmux](https://github.com/tmux/tmux), cache it, and output the path of the
 binary. A cached build is validated before it is used, and rebuilt when it is
